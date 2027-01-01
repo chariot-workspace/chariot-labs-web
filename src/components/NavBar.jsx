@@ -41,16 +41,13 @@ export default function NavBar() {
       <nav className={`nav-bar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
         <div className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ cursor: 'pointer' }}>
           <img
-            src="/logo.jpg"
-            alt="Chariot Labs Logo"
-            width="36"
-            height="36"
+            src={theme === 'dark' ? '/logo-dark.svg' : '/logo-light.svg'}
+            alt="Chariot Labs"
+            width="139"
+            height="48"
             className="nav-logo-img"
           />
-          <div className="nav-logo-copy">
-            <span className="nav-logo-text">Chariot Labs</span>
-            <span className="nav-logo-tagline">Operational Software Studio</span>
-          </div>
+          <span className="nav-logo-tagline">Operational Software Studio</span>
         </div>
 
         <div className="nav-links-desktop">
