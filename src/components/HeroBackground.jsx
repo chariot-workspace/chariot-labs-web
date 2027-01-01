@@ -101,13 +101,6 @@ export default function HeroBackground() {
     container.addEventListener('mouseleave', handleMouseLeave)
     container.addEventListener('click', handleCanvasClick)
 
-    // Theme observer
-    let isLight = document.documentElement.getAttribute('data-theme') === 'light'
-    const themeObserver = new MutationObserver(() => {
-      isLight = document.documentElement.getAttribute('data-theme') === 'light'
-    })
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-
     // --- Matrix Digital Stream Code Streams ---
     const streamCount = 36
     const symbols = ['0101', '1010', 'AI_DNA', '∇', 'Ψ', 'Ω', 'λ', 'PETA_FLOPS', 'SINGULARITY', 'CUDA', 'TENSOR']
@@ -134,9 +127,9 @@ export default function HeroBackground() {
       const centerY = height * 0.42
 
       // Color Palette
-      const primaryColor = isLight ? '#0052cc' : '#00f0ff'
-      const secondaryColor = isLight ? '#7c3aed' : '#a855f7'
-      const accentPink = isLight ? '#0284c7' : '#ec4899'
+      const primaryColor = '#0052cc'
+      const secondaryColor = '#7c3aed'
+      const accentPink = '#0284c7'
       const palette = [primaryColor, secondaryColor, accentPink]
 
       // --- 1. Draw Digital Matrix Rain Streams ---
@@ -148,7 +141,7 @@ export default function HeroBackground() {
           s.x = Math.random() * width
           s.text = symbols[Math.floor(Math.random() * symbols.length)]
         }
-        ctx.fillStyle = isLight ? `rgba(0, 82, 204, ${s.opacity})` : `rgba(0, 240, 255, ${s.opacity})`
+        ctx.fillStyle = `rgba(0, 82, 204, ${s.opacity})`
         ctx.fillText(s.text, s.x, s.y)
       }
 
@@ -270,7 +263,6 @@ export default function HeroBackground() {
 
     return () => {
       resizeObserver.disconnect()
-      themeObserver.disconnect()
       container.removeEventListener('mousemove', handleMouseMove)
       container.removeEventListener('mouseleave', handleMouseLeave)
       container.removeEventListener('click', handleCanvasClick)

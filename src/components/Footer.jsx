@@ -6,16 +6,7 @@ export default function Footer() {
       <div className="footer-grid">
         <div className="footer-brand">
           <div className="footer-brand-logo">
-            <img
-              src="/logo.jpg"
-              alt="Chariot Labs Logo"
-              width="32"
-              height="32"
-              style={{ borderRadius: '50%', objectFit: 'cover' }}
-            />
-            <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.1rem', color: '#fff' }}>
-              Chariot Labs
-            </span>
+            <img src="/logo-dark.svg" alt="Chariot Labs" width="186" height="64" />
           </div>
           <p className="footer-brand-text">
             Custom AI engineering studio architecting autonomous agents, enterprise RAG search, computer vision pipelines, and fine-tuned domain models.

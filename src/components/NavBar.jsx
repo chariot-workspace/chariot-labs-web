@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, MapPin, Mail, Sun, Moon } from 'lucide-react'
+import { Menu, X, MapPin, Mail } from 'lucide-react'
 import { scrollToSection } from '../utils/scrollTo'
-import { useTheme } from '../hooks/useTheme'
 
 const NAV_ITEMS = [
   { label: 'About', id: 'about' },
@@ -14,7 +13,6 @@ const NAV_ITEMS = [
 export default function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,16 +39,13 @@ export default function NavBar() {
       <nav className={`nav-bar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
         <div className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={{ cursor: 'pointer' }}>
           <img
-            src="/logo.jpg"
-            alt="Chariot Labs Logo"
-            width="36"
-            height="36"
+            src="/logo-light.svg"
+            alt="Chariot Labs"
+            width="139"
+            height="48"
             className="nav-logo-img"
           />
-          <div className="nav-logo-copy">
-            <span className="nav-logo-text">Chariot Labs</span>
-            <span className="nav-logo-tagline">Operational Software Studio</span>
-          </div>
+          <span className="nav-logo-tagline">Operational Software Studio</span>
         </div>
 
         <div className="nav-links-desktop">
@@ -70,17 +65,6 @@ export default function NavBar() {
         </div>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
-
           <button
             type="button"
             className="nav-cta"
@@ -123,16 +107,6 @@ export default function NavBar() {
         </div>
 
         <div className="nav-mobile-footer">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            style={{ width: '100%', justifyContent: 'center' }}
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            <span>Switch to {theme === 'dark' ? 'Light' : 'Dark'} Mode</span>
-          </button>
-
           <a href="mailto:admin@chariotlabs.in" className="nav-mobile-contact">
             <Mail size={16} />
             admin@chariotlabs.in

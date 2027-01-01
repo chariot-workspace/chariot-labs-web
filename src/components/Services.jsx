@@ -79,7 +79,7 @@ const aiCapabilities = [
     features: [
       'Multimodal OCR + Vision Extraction',
       'Automated ERP / CRM sync',
-      'Exception routing & validation ui',
+      'Exception routing & validation UI',
       'Complete audit trail logging',
     ],
     badge: 'Process AI',

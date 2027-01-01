@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chariotlabs.in/sitemap.xml
