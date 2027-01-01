@@ -10,32 +10,8 @@
 @import "@fontsource/outfit/800.css";
 
 /* ── Design Tokens ── */
-:root,
-[data-theme="dark"] {
-  --color-bg: #0a0a0a;
-  --color-bg-alt: #111111;
-  --color-bg-card: #161616;
-  --color-bg-elevated: #1a1a1a;
-  --color-accent: #0065ff;
-  --color-accent-hover: #0047f0;
-  --color-accent-secondary: #f59e0b;
-  --color-text: #ededed;
-  --color-text-secondary: #a0a0a0;
-  --color-text-muted: #666666;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.18);
-  --color-border-accent: rgba(0, 101, 255, 0.3);
-  --color-glass-nav: rgba(10, 10, 10, 0.85);
-  --color-hero-pattern: rgba(255, 255, 255, 0.02);
-
-  --color-stats-bg: #111111;
-  --color-stats-text: #a0a0a0;
-  --color-footer-bg: #111111;
-  --color-footer-text: #a0a0a0;
-  --color-footer-title: #ededed;
-}
-
-[data-theme="light"] {
+:root {
+  color-scheme: light;
   --color-bg: #f1f4f9;
   --color-bg-alt: #e4e9f2;
   --color-bg-card: #ffffff;
@@ -370,28 +346,6 @@ body {
   transform: scale(0.97);
 }
 
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-alt);
-  color: var(--color-text-secondary);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-.theme-toggle:hover {
-  border-color: var(--color-border-hover);
-  background: var(--color-bg-card);
-  color: var(--color-text);
-}
-
 .nav-menu-toggle {
   display: none;
   align-items: center;
@@ -535,7 +489,7 @@ body {
   animation: plasma-drift 18s ease-in-out infinite alternate;
 }
 
-[data-theme="light"] .hero-plasma-orb {
+:root .hero-plasma-orb {
   opacity: 0.4;
   filter: blur(80px);
 }
@@ -678,7 +632,7 @@ body {
   animation: hud-float 6s ease-in-out infinite alternate;
 }
 
-[data-theme="light"] .hero-hud-badge {
+:root .hero-hud-badge {
   background: rgba(255, 255, 255, 0.75);
   border-color: rgba(0, 82, 204, 0.2);
   box-shadow: 0 8px 32px rgba(0, 82, 204, 0.1), inset 0 0 15px rgba(0, 82, 204, 0.03);
