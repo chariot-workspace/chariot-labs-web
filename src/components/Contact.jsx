@@ -7,19 +7,30 @@ export default function Contact() {
     email: '',
     product: 'Autonomous AI Agents',
     message: '',
+    website: '',
   })
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState('idle')
 
-  const mailtoLink = `mailto:admin@chariotlabs.in?subject=${encodeURIComponent(
-    `AI Project Inquiry: ${formData.product}`,
-  )}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nWork email: ${formData.email}\nInterest: ${formData.product}\n\n${formData.message}`,
-  )}`
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
-    window.location.href = mailtoLink
+    setStatus('sending')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+      const result = await res.json()
+      if (!res.ok || !result.ok) throw new Error(result.error)
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  const resetForm = () => {
+    setFormData({ name: '', email: '', product: 'Autonomous AI Agents', message: '', website: '' })
+    setStatus('idle')
   }
 
   return (
@@ -49,20 +60,19 @@ export default function Contact() {
         </div>
 
         <div className="contact-form">
-          {submitted ? (
+          {status === 'sent' ? (
             <div className="success-toast">
               <div className="success-icon">
                 <CheckCircle size={28} className="text-emerald-500" />
               </div>
               <h3 className="card-title" style={{ textAlign: 'center', marginBottom: '8px' }}>
-                One more step: press send
+                Thank you for reaching out!
               </h3>
               <p className="card-text" style={{ textAlign: 'center', marginBottom: '20px' }}>
-                Your inquiry should now be open in your email app. It reaches us only once you send it.
-                If nothing opened, <a href={mailtoLink}>try again</a> or write to <strong>admin@chariotlabs.in</strong>.
+                Your inquiry has been sent. We will reply to <strong>{formData.email}</strong>.
               </p>
-              <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>
-                Back to form
+              <button type="button" className="btn-secondary" onClick={resetForm}>
+                Send another inquiry
               </button>
             </div>
           ) : (
@@ -72,6 +82,7 @@ export default function Contact() {
                   <label className="form-label" htmlFor="contact-name">Full Name</label>
                   <input
                     id="contact-name"
+                    maxLength={100}
                     type="text"
                     className="input-field"
                     placeholder="e.g. Rahul Sharma"
@@ -85,6 +96,7 @@ export default function Contact() {
                   <label className="form-label" htmlFor="contact-email">Work Email</label>
                   <input
                     id="contact-email"
+                    maxLength={200}
                     type="email"
                     className="input-field"
                     placeholder="name@company.com"
@@ -116,6 +128,7 @@ export default function Contact() {
                   <label className="form-label" htmlFor="contact-message">Project Details</label>
                   <textarea
                     id="contact-message"
+                    maxLength={5000}
                     className="input-field"
                     rows={4}
                     placeholder="Tell us about your data, use case, or what you want your AI system to accomplish..."
@@ -125,8 +138,31 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                  <span>Submit Inquiry</span>
+                <input
+                  type="text"
+                  name="website"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px' }}
+                />
+
+                {status === 'error' && (
+                  <p className="card-text" role="alert" style={{ color: '#b91c1c' }}>
+                    We couldn&apos;t send your inquiry. Please try again, or email{' '}
+                    <a href="mailto:admin@chariotlabs.in">admin@chariotlabs.in</a>.
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  style={{ width: '100%', justifyContent: 'center' }}
+                  disabled={status === 'sending'}
+                >
+                  <span>{status === 'sending' ? 'Sending…' : 'Submit Inquiry'}</span>
                   <Send size={16} />
                 </button>
               </div>
