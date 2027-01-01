@@ -1,7 +1,7 @@
 const stats = [
-  { value: '500+', label: 'Personnel Managed Daily' },
+  { value: '6+', label: 'AI Core Capabilities' },
   { value: '99.9%', label: 'System Uptime Target' },
-  { value: '100%', label: 'SLDC File Compliance' },
+  { value: '100%', label: 'Private & Secure Data' },
   { value: '24/7', label: 'Proactive Telemetry' },
 ]
 

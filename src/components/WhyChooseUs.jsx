@@ -24,7 +24,7 @@ const benefits = [
   {
     icon: Zap,
     title: 'Ultra-Low Latency Inference',
-    description: 'Optimized Model serving with TensorRT, vLLM, and INT4/INT8 quantization for rapid real-time responses.',
+    description: 'Optimized model serving with TensorRT, vLLM, and INT4/INT8 quantization for rapid real-time responses.',
   },
   {
     icon: Sparkles,

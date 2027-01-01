@@ -5,19 +5,21 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
     product: 'Autonomous AI Agents',
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
 
+  const mailtoLink = `mailto:admin@chariotlabs.in?subject=${encodeURIComponent(
+    `AI Project Inquiry: ${formData.product}`,
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nWork email: ${formData.email}\nInterest: ${formData.product}\n\n${formData.message}`,
+  )}`
+
   const handleSubmit = (e) => {
     e.preventDefault()
     setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({ name: '', email: '', phone: '', product: 'Autonomous AI Agents', message: '' })
-    }, 4000)
+    window.location.href = mailtoLink
   }
 
   return (
@@ -53,11 +55,15 @@ export default function Contact() {
                 <CheckCircle size={28} className="text-emerald-500" />
               </div>
               <h3 className="card-title" style={{ textAlign: 'center', marginBottom: '8px' }}>
-                Thank you for reaching out!
+                One more step: press send
               </h3>
-              <p className="card-text" style={{ textAlign: 'center' }}>
-                We have received your AI inquiry and will get back to <strong>{formData.email}</strong> shortly.
+              <p className="card-text" style={{ textAlign: 'center', marginBottom: '20px' }}>
+                Your inquiry should now be open in your email app. It reaches us only once you send it.
+                If nothing opened, <a href={mailtoLink}>try again</a> or write to <strong>admin@chariotlabs.in</strong>.
               </p>
+              <button type="button" className="btn-secondary" onClick={() => setSubmitted(false)}>
+                Back to form
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>

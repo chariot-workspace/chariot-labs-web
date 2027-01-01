@@ -2,22 +2,22 @@ const steps = [
   {
     step: '01',
     title: 'Discovery & Audit',
-    description: 'We evaluate your current ground operations, data flows, compliance needs, and hardware integrations.',
+    description: 'We review your use case, data sources, compliance needs, and the systems the AI has to work with.',
   },
   {
     step: '02',
     title: 'Architecture & Design',
-    description: 'We structure custom workflows, user permission hierarchies, and reporting pipelines fitted to your org.',
+    description: 'We design the models, retrieval and agent workflows, access controls, and evaluation plan around your organisation.',
   },
   {
     step: '03',
     title: 'Integration & Testing',
-    description: 'We configure your platform, run stress tests under actual field conditions, and train your personnel.',
+    description: 'We integrate with your systems, test accuracy and load on realistic data, and train your team.',
   },
   {
     step: '04',
     title: 'Live Launch & Operations',
-    description: 'We deploy to production with continuous monitoring, automated backups, and guaranteed uptime.',
+    description: 'We deploy to production with continuous monitoring, fallback handling, and automated backups.',
   },
 ]
 
@@ -26,7 +26,7 @@ export default function ProcessSection() {
     <section id="process" className="section section-alt">
       <div style={{ marginBottom: '48px' }}>
         <div className="section-label">Our Process</div>
-        <h2 className="section-title">How we partner with operations</h2>
+        <h2 className="section-title">How we partner with your team</h2>
         <p className="section-description">
           A structured, transparent engagement model designed to move from initial assessment to live production seamlessly.
         </p>
